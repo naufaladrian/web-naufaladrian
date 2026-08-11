@@ -1,0 +1,88 @@
+---
+import { Image } from "astro:assets";
+import heroImg from "../../assets/images/hero.jpg";
+---
+
+<section
+  id="top"
+  class="snap-slide relative w-full overflow-hidden grain vignette"
+>
+  <Image
+    src={heroImg}
+    alt="A silhouetted figure at a candle-lit desk overlooking a rainy 1920s London street"
+    class="absolute inset-0 h-full w-full object-cover object-center"
+    width={1920}
+    height={1088}
+  />
+  <div
+    class="absolute inset-0 bg-linear-to-b from-background/40 via-background/50 to-background"
+  >
+  </div>
+  <div
+    class="absolute inset-0 bg-linear-to-r from-background via-background/30 to-transparent"
+  >
+  </div>
+
+  <div
+    class="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pt-32 pb-24"
+  >
+    <div class="slide-stage max-w-2xl animate-fade-up">
+      <div
+        class="mb-8 flex items-center gap-4 text-xs uppercase tracking-[0.4em] text-gold"
+      >
+        <span class="h-px w-12 bg-gold"></span>
+        <span>Est. MCMXCIX · Vol. I</span>
+      </div>
+      <h1
+        class="font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.95] text-foreground"
+      >
+        Chronicles of a<br />
+        <em class="italic text-gold">Timekeeping</em>
+        <br />
+        Programmer.
+      </h1>
+      <p
+        class="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground font-body"
+      >
+        I am <span class="text-foreground">Naufal Adrian</span> — a wanderer of eras
+        and a keeper of small machines. This is my archive: case files carried out
+        in code, arcane crafts practiced in silence, and letters answered by lamplight.
+      </p>
+      <div class="mt-12 flex flex-wrap gap-4">
+        <a
+          href="#casefiles"
+          class="group inline-flex items-center gap-3 border border-gold bg-gold/90 px-8 py-4 text-xs uppercase tracking-[0.35em] text-primary-foreground hover:bg-gold transition-colors"
+        >
+          Open the Case Files
+          <span class="transition-transform group-hover:translate-x-1">→</span>
+        </a>
+        <a
+          href="#prologue"
+          class="inline-flex items-center gap-3 border border-border px-8 py-4 text-xs uppercase tracking-[0.35em] text-foreground/80 hover:border-gold hover:text-gold transition-colors"
+        >
+          Read the Prologue
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-4 text-[10px] uppercase tracking-[0.5em] text-gold/70"
+  >
+    <span class="h-24 w-px bg-gold/40"></span>
+    <span class="rotate-90 whitespace-nowrap pl-6">Scroll — Turn the Page</span>
+    <span class="h-24 w-px bg-gold/40"></span>
+  </div>
+
+  <div
+    class="absolute bottom-0 inset-x-0 border-t border-gold/20 bg-background/60 backdrop-blur-sm"
+  >
+    <div
+      class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 text-[11px] uppercase tracking-[0.35em] text-muted-foreground"
+    >
+      <span>N° 04 — Ledger of Works</span>
+      <span class="hidden sm:inline">Twelve winters at the keyboard</span>
+      <span class="text-gold animate-flicker">● Now taking commissions</span>
+    </div>
+  </div>
+</section>
