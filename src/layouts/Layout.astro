@@ -1,3 +1,8 @@
+---
+import PageDots from "../components/home/PageDots.astro";
+import Navigation from "../components/home/Navigation.astro";
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -10,8 +15,8 @@
 	</head>
 	<body>
 		<div class="bg-background text-foreground">
-			<span>Nav</span>
-			<span>Page Dots</span>
+			<Navigation/>
+			<PageDots/>
 			<main class="snap-container">
 				<slot />
 			</main>
