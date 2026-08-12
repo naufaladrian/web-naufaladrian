@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+import portraitImg from "../../assets/images/portrait.jpg";
+---
+
+<section id="prologue" class="snap-slide relative flex items-center py-24">
+  <div
+    class="slide-stage mx-auto grid max-w-7xl grid-cols-1 gap-16 px-6 lg:grid-cols-12"
+  >
+    <div class="lg:col-span-5 relative">
+      <div class="relative animate-float-slow">
+        <div class="absolute -inset-4 border border-gold/40"></div>
+        <Image
+          priority
+          src={portraitImg}
+          alt="Portrait of Developer at his writing desk"
+          class="relative w-full object-cover sepia-[0.15] contrast-105"
+          loading="lazy"
+          width={912}
+          height={1200}
+        />
+        <div
+          class="absolute -bottom-6 -right-6 bg-background border border-gold/60 px-6 py-3 font-mono text-[10px] uppercase tracking-[0.3em] text-gold"
+        >
+          Portrait, c. 2026
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <div class="text-xs uppercase tracking-[0.4em] text-gold mb-6">
+        — Chapter I. Prologue
+      </div>
+      <h2 class="font-display text-5xl lg:text-6xl leading-tight">
+        A quiet trade,
+        <br />
+        practised at <em class="italic text-gold">odd hours</em>.
+      </h2>
+      <div
+        class="mt-10 space-y-6 font-body text-lg leading-relaxed text-muted-foreground"
+      >
+        <div
+          class="mt-10 space-y-6 font-body text-lg leading-relaxed text-muted-foreground"
+        >
+          <p>
+            I have kept a quiet workshop of logic and syntax, grounded in my
+            studies as an Informatics Engineering student at Universitas Dian
+            Nuswantoro. What began as an academic pursuit has evolved into a
+            meticulous practice of building responsive web applications using
+            modern technologies.
+          </p>
+          <p>
+            My instruments are modern, yet my philosophy relies on precision. I
+            have forged desktop tools connecting Svelte interfaces to
+            system-level logic via Tauri, and architected secure, role-based
+            networks for entities like TVKU and Azura Labs utilizing
+            Next.js. From crafting RESTful APIs to structuring dynamic
+            user interfaces, I treat every deployment as a letter I
+            would rather not take back.
+          </p>
+          <p>
+            Beyond the terminal, I dedicate my hours to guiding fellow
+            wanderers serving as a mentor in React and open-source
+            collaboration. Should you require a dedicated developer
+            with a steady hand and a collaborative mindset, I am at
+            your correspondence.
+          </p>
+        </div>
+      </div>
+
+      <dl
+        class="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4 border-t border-gold/30 pt-10"
+      >
+        {
+          [
+            ["02", "Years at the desk"],
+            ["04", "Professional Chapters"],
+            ["02", "Languages spoken"],
+            ["∞", "Cups of coffee"],
+          ].map(([n, label]) => (
+            <div>
+              <dt class="font-display text-5xl text-gold">{n}</dt>
+              <dd class="mt-2 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+                {label}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
