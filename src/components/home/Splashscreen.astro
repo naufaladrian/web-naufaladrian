@@ -1,0 +1,87 @@
+---
+import MagicCircle from "./MagicCircle.astro";
+---
+
+<div
+  id="splash-screen"
+  class="splash fixed inset-0 z-999 flex flex-col items-center justify-center bg-background grain vignette"
+>
+  <div class="flex flex-col items-center gap-8 px-6">
+    <MagicCircle initials="NA" size={260} />
+
+    <div class="flex flex-col items-center gap-3 text-center">
+      <div class="divider-ornament w-40 text-[10px]">
+        <span>Vol. I</span>
+      </div>
+      <p class="font-display text-xs uppercase tracking-[0.5em] text-muted-foreground">
+        Entering the Archive
+      </p>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var splash = document.getElementById("splash-screen");
+    if (!splash) return;
+
+    var KEY = "na-splash-shown";
+    var alreadyShown = false;
+    try {
+      alreadyShown = sessionStorage.getItem(KEY) === "1";
+    } catch (e) {}
+
+    // Already seen this session: skip straight past it, no flash.
+    // if (alreadyShown) {
+    //   splash.style.display = "none";
+    //   return;
+    // }
+
+    document.documentElement.style.overflow = "hidden";
+
+    var MIN_VISIBLE_MS = 1800;
+    var FALLBACK_MS = 4000;
+    var start = Date.now();
+    var hidden = false;
+
+    function hideSplash() {
+      if (hidden) return;
+      hidden = true;
+
+      var elapsed = Date.now() - start;
+      var wait = Math.max(MIN_VISIBLE_MS - elapsed, 0);
+
+      setTimeout(function () {
+        splash.classList.add("splash-exit");
+        try {
+          sessionStorage.setItem(KEY, "1");
+        } catch (e) {}
+
+        setTimeout(function () {
+          splash.style.display = "none";
+          document.documentElement.style.overflow = "";
+        }, 700);
+      }, wait);
+    }
+
+    if (document.readyState === "complete") {
+      hideSplash();
+    } else {
+      window.addEventListener("load", hideSplash);
+    }
+    // Safety net in case `load` is delayed by a slow asset.
+    setTimeout(hideSplash, FALLBACK_MS);
+  })();
+</script>
+
+<style>
+  .splash {
+    transition:
+      opacity 0.7s ease,
+      visibility 0.7s ease;
+  }
+  .splash-exit {
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
