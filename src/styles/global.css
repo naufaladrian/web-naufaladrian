@@ -251,6 +251,10 @@
     position: relative;
   }
 
+  body.js-slide-nav .snap-container {
+    scroll-snap-type: none;
+  }
+
   /* Scroll-driven reveal for each slide's inner stage */
   @supports (animation-timeline: view()) {
     .slide-stage {

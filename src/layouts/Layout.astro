@@ -6,23 +6,146 @@ import SplashScreen from "../components/splashscreen/SplashScreen.astro";
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/png" href="/favicon.png" />
-		<link rel="icon" href="/favicon.png" />
-		<meta name="generator" content={Astro.generator} />
-		<title>M Naufal Adrian Pratama Putra</title>
-	</head>
-	<body>
-		<SplashScreen />
-		<div class="bg-background text-foreground">
-			<Navigation/>
-			<PageDots/>
-			<main class="snap-container">
-				<slot />
-			</main>
-		</div>
-	</body>
-</html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>M Naufal Adrian Pratama Putra</title>
+  </head>
+  <script>
+    const containerEl = document.querySelector<HTMLElement>(".snap-container");
+    const slides = Array.from(
+      document.querySelectorAll<HTMLElement>(".snap-slide"),
+    );
+    const footerEl = document.querySelector<HTMLElement>("footer");
 
+    if (containerEl && slides.length > 0) {
+      const container = containerEl;
+      let currentIndex = 0;
+      let isAnimating = false;
+      const COOLDOWN = 900;
+      const EPS = 2; // toleransi px
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      function syncIndex() {
+        const top = container.scrollTop;
+        let closest = 0;
+        let minDist = Infinity;
+        slides.forEach((s, i) => {
+          const d = Math.abs(s.offsetTop - top);
+          if (d < minDist) {
+            minDist = d;
+            closest = i;
+          }
+        });
+        currentIndex = closest;
+      }
+
+      function goTo(index: number) {
+        index = Math.max(0, Math.min(slides.length - 1, index));
+        if (index === currentIndex) return;
+        isAnimating = true;
+        currentIndex = index;
+        slides[index].scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => (isAnimating = false), COOLDOWN);
+      }
+
+      function isInFooterZone() {
+        if (!footerEl) return false;
+        return container.scrollTop >= footerEl.offsetTop - 40;
+      }
+
+      // Cek apakah slide aktif masih punya konten yang belum kelihatan ke arah `direction`
+      // direction: 1 = scroll ke bawah, -1 = scroll ke atas
+      function slideNeedsNativeScroll(index: number, direction: number) {
+        const el = slides[index];
+        const slideTop = el.offsetTop;
+        const slideBottom = slideTop + el.offsetHeight;
+        const viewTop = container.scrollTop;
+        const viewBottom = viewTop + container.clientHeight;
+
+        if (direction > 0) {
+          return viewBottom < slideBottom - EPS; // masih ada bagian bawah slide yang belum terlihat
+        } else {
+          return viewTop > slideTop + EPS; // masih ada bagian atas slide yang belum terlihat
+        }
+      }
+
+      if (!reduceMotion) {
+		document.body.classList.add("js-slide-nav");
+        syncIndex();
+
+        container.addEventListener(
+          "wheel",
+          (e: WheelEvent) => {
+            if (isAnimating) {
+              e.preventDefault();
+              return;
+            }
+
+            const direction = e.deltaY > 0 ? 1 : -1;
+            const atLastSlide = currentIndex === slides.length - 1;
+
+            // Sudah di slide terakhir & scroll ke bawah -> biarkan native scroll (baik untuk isi slide maupun ke Footer)
+            if (atLastSlide && direction > 0) return;
+
+            // Lagi di area Footer & scroll ke atas -> biarkan native scroll dulu
+            if (isInFooterZone() && direction < 0) return;
+
+            // ⭐ Kalau slide aktif masih punya konten belum terbaca ke arah ini -> jangan hijack
+            if (slideNeedsNativeScroll(currentIndex, direction)) return;
+
+            e.preventDefault();
+            goTo(currentIndex + direction);
+          },
+          { passive: false },
+        );
+
+        let touchStartY = 0;
+        container.addEventListener(
+          "touchstart",
+          (e: TouchEvent) => (touchStartY = e.touches[0].clientY),
+          { passive: true },
+        );
+        container.addEventListener(
+          "touchend",
+          (e: TouchEvent) => {
+            if (isAnimating) return;
+            const delta = touchStartY - e.changedTouches[0].clientY;
+            if (Math.abs(delta) < 40) return;
+
+            const direction = delta > 0 ? 1 : -1;
+            const atLastSlide = currentIndex === slides.length - 1;
+
+            if (atLastSlide && direction > 0) return;
+            if (isInFooterZone() && direction < 0) return;
+            if (slideNeedsNativeScroll(currentIndex, direction)) return;
+
+            goTo(currentIndex + direction);
+          },
+          { passive: true },
+        );
+
+        // Update currentIndex saat native scroll terjadi (mis. saat baca isi slide yang tinggi, atau di Footer)
+        container.addEventListener("scroll", () => {
+          if (!isAnimating && !isInFooterZone()) syncIndex();
+        });
+      }
+    }
+  </script>
+  <body>
+    <SplashScreen />
+    <div class="bg-background text-foreground">
+      <Navigation />
+      <PageDots />
+      <main class="snap-container">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
