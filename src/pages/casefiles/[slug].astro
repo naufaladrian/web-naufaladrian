@@ -3,10 +3,8 @@ import CaseDetailNav from "../../components/CaseDetailNav.astro";
 import Footer from "../../components/Footer.astro";
 import "../../styles/global.css";
 
-// 1. Import data yang sudah dipisah
 import { cases } from "../../lib/cases"
 
-// 2. Buat static paths secara dinamis dari array cases
 export async function getStaticPaths() {
   return cases.map((c) => ({
     params: { slug: c.slug },
@@ -14,10 +12,8 @@ export async function getStaticPaths() {
   }));
 }
 
-// 3. Ambil data spesifik dari props
 const { c } = Astro.props;
 
-// 4. Hitung navigasi Previous & Next
 const idx = cases.findIndex((x) => x.slug === c.slug);
 const prev = idx > 0 ? cases[idx - 1] : null;
 const next = idx < cases.length - 1 ? cases[idx + 1] : null;
