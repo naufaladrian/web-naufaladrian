@@ -1,0 +1,85 @@
+---
+// src/layouts/BaseLayout.astro
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+const { title, description, image } = Astro.props;
+
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? Astro.url,
+).toString();
+const imageUrl = image
+  ? new URL(image, Astro.site ?? Astro.url).toString()
+  : new URL("/favicon.png", Astro.site ?? Astro.url).toString();
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "M Naufal Adrian Pratama Putra",
+  alternateName: "Naufal Adrian",
+  jobTitle: "Software Engineer",
+  url: canonicalUrl,
+  email: "mailto:naufal.adrian904@gmail.com",
+  image: imageUrl,
+  sameAs: [
+    "https://github.com/naufaladrian",
+    "https://www.linkedin.com/in/m-naufal-adrian-pratama/",
+  ],
+  knowsAbout: [
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Next.js",
+    "SvelteKit",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "Tauri",
+    "Rust",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="author" content="M Naufal Adrian Pratama Putra" />
+    <meta
+      name="keywords"
+      content="Naufal Adrian, software engineer, TypeScript developer, React developer, Next.js, SvelteKit, portfolio"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content="Naufal Adrian portfolio monogram" />
+    <meta property="og:site_name" content="Naufal Adrian" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <meta name="generator" content={Astro.generator} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
