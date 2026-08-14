@@ -1,0 +1,244 @@
+---
+import CaseDetailNav from "../../components/CaseDetailNav.astro";
+import Footer from "../../components/Footer.astro";
+import "../../styles/global.css";
+
+// 1. Import data yang sudah dipisah
+import { cases } from "../../lib/cases"
+
+// 2. Buat static paths secara dinamis dari array cases
+export async function getStaticPaths() {
+  return cases.map((c) => ({
+    params: { slug: c.slug },
+    props: { c },
+  }));
+}
+
+// 3. Ambil data spesifik dari props
+const { c } = Astro.props;
+
+// 4. Hitung navigasi Previous & Next
+const idx = cases.findIndex((x) => x.slug === c.slug);
+const prev = idx > 0 ? cases[idx - 1] : null;
+const next = idx < cases.length - 1 ? cases[idx + 1] : null;
+---
+
+<head>
+  <title>{c.title} — Naufal Adrian</title>
+  <meta charset="UTF-8" />
+  <meta name="description" content={c.excerpt} />
+  <meta property="og:title" content={`${c.title} — Naufal Adrian`} />
+  <meta property="og:description" content={c.excerpt} />
+  <meta property="og:type" content="article" />
+</head>
+
+<div class="bg-background text-foreground">
+  <CaseDetailNav />
+  
+  <main class="grain vignette">
+    <!-- — Hero header — -->
+    <section class="relative overflow-hidden border-b border-gold/20 pt-32 pb-20">
+      <div class="absolute inset-0 bg-linear-to-b from-secondary/40 via-background/60 to-background"></div>
+      <div class="relative z-10 mx-auto max-w-5xl px-6">
+        <div class="animate-fade-up">
+          <div class="flex items-center gap-4 text-xs uppercase tracking-[0.4em] text-gold mb-8">
+            <span class="h-px w-12 bg-gold"></span>
+            <span>
+              {c.no} · {c.year} · {c.kind}
+            </span>
+          </div>
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] text-foreground">
+            {c.title}
+          </h1>
+          <p class="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground font-body italic">
+            {c.excerpt}
+          </p>
+
+          <dl class="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 border-t border-gold/30 pt-10">
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                Role
+              </dt>
+              <dd class="mt-2 font-display text-xl text-foreground">
+                {c.role}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                Status
+              </dt>
+              <dd class="mt-2 font-display text-xl text-foreground">
+                {c.status}
+              </dd>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <dt class="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                Filed
+              </dt>
+              <dd class="mt-2 font-display text-xl text-foreground">
+                {c.year}
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-10 flex flex-wrap gap-2">
+            {c.stack.map((s) => (
+              <span class="font-mono text-[10px] uppercase tracking-widest text-gold/80 border border-gold/30 px-3 py-1.5">
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- — Chronicle (narrative) — -->
+    <section class="relative py-24">
+      <div class="mx-auto max-w-3xl px-6">
+        <div class="text-xs uppercase tracking-[0.4em] text-gold mb-6">
+          — The Chronicle
+        </div>
+        <div class="space-y-8 font-body text-lg leading-relaxed text-muted-foreground">
+          {c.chronicle.map((p, i) => (
+            <p class={i === 0 ? "first-letter:font-display first-letter:text-6xl first-letter:text-gold first-letter:float-left first-letter:mr-3 first-letter:leading-[0.85] first-letter:mt-1" : ""}>
+              {p}
+            </p>
+          ))}
+        </div>
+
+        <blockquote class="mt-16 relative border-l-2 border-gold/60 pl-8 py-4">
+          <span class="absolute -left-1 -top-6 font-display text-5xl text-gold/40">&ldquo;</span>
+          <p class="font-display italic text-2xl lg:text-3xl leading-snug text-foreground">
+            {c.quote}
+          </p>
+          <footer class="mt-4 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+            — from the case notes
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- — Ledger of features — -->
+    {c.plates && c.plates.length > 0 && (
+      <section class="relative border-t border-gold/20 py-24">
+        <div class="mx-auto max-w-5xl px-6">
+          <div class="text-xs uppercase tracking-[0.4em] text-gold mb-6">
+            — Plates from the archive
+          </div>
+          <h2 class="font-display text-4xl lg:text-5xl leading-tight mb-12">
+            What the file <em class="italic text-gold">looked like</em>.
+          </h2>
+          <div class="space-y-16">
+            {c.plates.map((plate, i) => (
+              <figure class="group">
+                <div class="relative border border-gold/30 bg-secondary/40 p-2 sm:p-3">
+                  <span class="absolute -top-3 left-4 bg-background px-2 font-mono text-[10px] uppercase tracking-[0.3em] text-gold">
+                    Plate {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <img
+                    src={plate.src}
+                    alt={`${c.title} — ${plate.caption}`}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    class="w-full border border-gold/20 sepia-[0.15] contrast-[1.05] transition-all duration-700 group-hover:sepia-0"
+                  />
+                </div>
+                <figcaption class="mt-4 flex items-baseline gap-4 font-body italic text-muted-foreground">
+                  <span class="h-px w-8 shrink-0 -translate-y-1 bg-gold/50" />
+                  {plate.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="relative border-y border-gold/20 bg-secondary/40 py-24">
+      <div class="mx-auto max-w-3xl px-6">
+        <div class="text-xs uppercase tracking-[0.4em] text-gold mb-6">
+          — Ledger of particulars
+        </div>
+        <h2 class="font-display text-4xl lg:text-5xl leading-tight mb-12">
+          What the file <em class="italic text-gold">contains</em>.
+        </h2>
+        <ul class="space-y-0 border-y border-gold/20">
+          {c.ledger.map((item, i) => (
+            <li class="flex items-baseline gap-6 border-b border-dashed border-gold/20 py-5 last:border-0">
+              <span class="font-mono text-xs text-gold/70 w-10 shrink-0">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="font-body text-lg text-foreground/90">{item}</span>
+              <span class="ml-auto font-mono text-[10px] text-gold/60">
+                ◆
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- — Outcome — -->
+    <section class="relative py-24">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <div class="text-xs uppercase tracking-[0.4em] text-gold mb-6">
+          — Verdict
+        </div>
+        <div class="divider-ornament mb-12">
+          <span class="font-display text-2xl">✦</span>
+        </div>
+        <p class="font-body text-lg leading-relaxed text-muted-foreground max-w-xl mx-auto">
+          {c.outcome}
+        </p>
+      </div>
+    </section>
+
+    <!-- — Turn the page: prev / next (Diaktifkan kembali secara dinamis) — -->
+    <nav class="border-t border-gold/20">
+      <div class="mx-auto grid max-w-5xl grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gold/20">
+        {prev ? (
+          <a href={`/casefiles/${prev.slug}`} class="group px-6 py-10 hover:bg-secondary/40 transition-colors text-left">
+            <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-gold mb-3">
+              ← Previous file · {prev.no}
+            </div>
+            <div class="font-display text-2xl text-foreground group-hover:text-gold transition-colors">
+              {prev.title}
+            </div>
+            <div class="mt-2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              {prev.year}
+            </div>
+          </a>
+        ) : (
+          <div class="px-6 py-10 opacity-30">
+            <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              No earlier file
+            </div>
+          </div>
+        )}
+        
+        {next ? (
+          <a href={`/casefiles/${next.slug}`} class="group px-6 py-10 hover:bg-secondary/40 transition-colors text-left sm:text-right">
+            <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-gold mb-3">
+              Next file · {next.no} →
+            </div>
+            <div class="font-display text-2xl text-foreground group-hover:text-gold transition-colors">
+              {next.title}
+            </div>
+            <div class="mt-2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              {next.year}
+            </div>
+          </a>
+        ) : (
+          <div class="px-6 py-10 opacity-30 sm:text-right">
+            <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              No later file
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+
+    <Footer/>
+  </main>
+</div>
