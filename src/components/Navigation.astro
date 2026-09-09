@@ -1,5 +1,5 @@
 <header class="fixed top-0 inset-x-0 z-50 border-b border-border/40 bg-background/70 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6 md:py-4">
     <a href="#top" class="flex items-center gap-3 group">
         <span class="grid h-9 w-9 place-items-center rounded-full border border-gold/60 text-gold font-display text-lg group-hover:rotate-45 transition-transform duration-700">
         N
@@ -20,5 +20,16 @@
     >
         Send a Letter
     </a>
+    <details class="mobile-nav relative md:hidden">
+        <summary aria-label="Open navigation" class="grid h-10 w-10 cursor-pointer place-items-center border border-gold/60 text-gold">
+            <span aria-hidden="true" class="font-mono text-lg leading-none">☰</span>
+        </summary>
+        <nav aria-label="Mobile navigation" class="absolute right-0 top-[calc(100%+0.75rem)] w-56 border border-gold/40 bg-background/95 p-2 shadow-2xl backdrop-blur-md">
+            <a href="#prologue">Prologue</a>
+            <a href="#casefiles">Case Files</a>
+            <a href="#arts">Arcane Arts</a>
+            <a href="#contact">Correspondence</a>
+        </nav>
+    </details>
     </div>
 </header>

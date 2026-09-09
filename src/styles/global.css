@@ -306,6 +306,38 @@
   }
   .page-dots a:hover { opacity: 1; transform: scale(1.25); }
 
+  .mobile-nav summary { list-style: none; }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav nav { display: none; }
+  .mobile-nav[open] nav { display: grid; }
+  .mobile-nav nav a {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid oklch(0.76 0.13 78 / 20%);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .mobile-nav nav a:last-child { border-bottom: 0; }
+  .mobile-nav nav a:hover { color: var(--gold); background: oklch(0.76 0.13 78 / 8%); }
+
+  @media (max-width: 767px) {
+    .snap-container {
+      height: 100dvh;
+      scroll-snap-type: y proximity;
+      overscroll-behavior-y: contain;
+    }
+    body.js-slide-nav .snap-container { scroll-snap-type: y proximity; }
+    .snap-slide { scroll-snap-stop: normal; }
+    .divider-ornament { gap: 0.75rem; }
+    .slide-stage,
+    .slide-exit,
+    .parallax-slow {
+      animation: none !important;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .snap-container { scroll-snap-type: none; scroll-behavior: auto; }
     .slide-stage, .slide-exit, .parallax-slow { animation: none !important; }
