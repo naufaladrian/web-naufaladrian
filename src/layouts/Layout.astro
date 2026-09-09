@@ -82,7 +82,9 @@ const { title, description } = Astro.props;
         }
       }
 
-      if (!reduceMotion) {
+      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
+      if (!reduceMotion && isDesktop) {
         document.body.classList.add("js-slide-nav");
         syncIndex();
 
