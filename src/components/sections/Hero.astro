@@ -26,17 +26,17 @@ import { getCurrentYearRoman } from "../../utils/year";
   </div>
 
   <div
-    class="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pt-32 pb-24"
+    class="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-5 pt-28 pb-28 sm:px-6 sm:pt-32 sm:pb-24"
   >
     <div class="slide-stage max-w-2xl animate-fade-up">
       <div
-        class="mb-8 flex items-center gap-4 text-xs uppercase tracking-[0.4em] text-gold"
+        class="mb-7 flex items-center gap-3 text-[10px] uppercase tracking-[0.28em] text-gold sm:gap-4 sm:text-xs sm:tracking-[0.4em]"
       >
         <span class="h-px w-12 bg-gold"></span>
         <span>Est. {getCurrentYearRoman()} · Vol. I</span>
       </div>
       <h1
-        class="font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.95] text-foreground"
+        class="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.95] text-foreground"
       >
         Blueprint of a<br />
         <em class="italic text-gold">Software</em>
@@ -44,24 +44,24 @@ import { getCurrentYearRoman } from "../../utils/year";
         Engineer.
       </h1>
       <p
-        class="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground font-body"
+        class="mt-7 max-w-xl text-[1.08rem] leading-relaxed text-muted-foreground font-body sm:mt-8 sm:text-lg"
       >
         I am <span class="text-foreground">Naufal Adrian</span>, an architect of
         interfaces and systems. This is my archive: digital ecosystems
         meticulously crafted in code, logical algorithms structured in silence, and
         software solutions brought to life by lamplight.
       </p>
-      <div class="mt-12 flex flex-wrap gap-4">
+      <div class="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:gap-4">
         <a
           href="#casefiles"
-          class="group inline-flex items-center gap-3 border border-gold bg-gold/90 px-8 py-4 text-xs uppercase tracking-[0.35em] text-primary-foreground hover:bg-gold transition-colors"
+          class="group inline-flex items-center justify-center gap-3 border border-gold bg-gold/90 px-6 py-4 text-xs uppercase tracking-[0.28em] text-primary-foreground hover:bg-gold transition-colors sm:px-8 sm:tracking-[0.35em]"
         >
           Open the Case Files
           <span class="transition-transform group-hover:translate-x-1">→</span>
         </a>
         <a
           href="#prologue"
-          class="inline-flex items-center gap-3 border border-border px-8 py-4 text-xs uppercase tracking-[0.35em] text-foreground/80 hover:border-gold hover:text-gold transition-colors"
+          class="inline-flex items-center justify-center gap-3 border border-border px-6 py-4 text-xs uppercase tracking-[0.28em] text-foreground/80 hover:border-gold hover:text-gold transition-colors sm:px-8 sm:tracking-[0.35em]"
         >
           Read the Prologue
         </a>
@@ -81,7 +81,7 @@ import { getCurrentYearRoman } from "../../utils/year";
     class="absolute bottom-0 inset-x-0 border-t border-gold/20 bg-background/60 backdrop-blur-sm"
   >
     <div
-      class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 text-[11px] uppercase tracking-[0.35em] text-muted-foreground"
+      class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 text-[9px] uppercase tracking-[0.22em] text-muted-foreground sm:gap-8 sm:px-6 sm:py-4 sm:text-[11px] sm:tracking-[0.35em]"
     >
       <span>N° 04 — Ledger of Works</span>
       <span class="hidden sm:inline">Architect of modern web artifacts</span>

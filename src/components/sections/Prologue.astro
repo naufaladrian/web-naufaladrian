@@ -4,9 +4,9 @@ import portraitImg from "../../assets/images/portrait.jpg";
 import { getCurrentYear } from "../../utils/year";
 ---
 
-<section id="prologue" class="snap-slide relative flex items-center py-24">
+<section id="prologue" class="snap-slide relative flex items-center py-16 md:py-24">
   <div
-    class="slide-stage mx-auto grid max-w-7xl grid-cols-1 gap-16 px-6 lg:grid-cols-12"
+    class="slide-stage mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 sm:px-6 lg:grid-cols-12 lg:gap-16"
   >
     <div class="lg:col-span-5 relative">
       <div class="relative animate-float-slow">
@@ -21,7 +21,7 @@ import { getCurrentYear } from "../../utils/year";
           height={1200}
         />
         <div
-          class="absolute -bottom-6 -right-6 bg-background border border-gold/60 px-6 py-3 font-mono text-[10px] uppercase tracking-[0.3em] text-gold"
+          class="absolute -bottom-5 right-0 bg-background border border-gold/60 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.22em] text-gold sm:-bottom-6 sm:-right-6 sm:px-6 sm:py-3 sm:text-[10px] sm:tracking-[0.3em]"
         >
           Portrait, c. {getCurrentYear()}
         </div>
@@ -32,7 +32,7 @@ import { getCurrentYear } from "../../utils/year";
       <div class="text-xs uppercase tracking-[0.4em] text-gold mb-6">
         — Chapter I. Prologue
       </div>
-      <h2 class="font-display text-5xl lg:text-6xl leading-tight">
+      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl leading-tight">
         A quiet trade,
         <br />
         practised at <em class="italic text-gold">odd hours</em>.
@@ -70,7 +70,7 @@ import { getCurrentYear } from "../../utils/year";
       </div>
 
       <dl
-        class="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4 border-t border-gold/30 pt-10"
+        class="mt-10 grid grid-cols-2 gap-x-5 gap-y-7 sm:mt-12 sm:gap-x-8 sm:gap-y-8 sm:grid-cols-4 border-t border-gold/30 pt-8 sm:pt-10"
       >
         {
           [
@@ -80,8 +80,8 @@ import { getCurrentYear } from "../../utils/year";
             ["∞", "Cups of coffee"],
           ].map(([n, label]) => (
             <div>
-              <dt class="font-display text-5xl text-gold">{n}</dt>
-              <dd class="mt-2 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              <dt class="font-display text-4xl sm:text-5xl text-gold">{n}</dt>
+              <dd class="mt-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:text-[11px] sm:tracking-[0.3em]">
                 {label}
               </dd>
             </div>
