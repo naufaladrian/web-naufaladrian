@@ -21,14 +21,14 @@ const arts = [
 
 <section
   id="arts"
-  class="snap-slide relative flex flex-col justify-center py-24 overflow-hidden"
+  class="snap-slide relative flex flex-col justify-center py-16 md:py-24 overflow-hidden"
 >
-  <div class="slide-stage mx-auto max-w-7xl px-6">
-    <div class="text-center max-w-3xl mx-auto mb-20">
+  <div class="slide-stage mx-auto max-w-7xl px-5 sm:px-6">
+    <div class="text-center max-w-3xl mx-auto mb-12 md:mb-20">
       <div class="text-xs uppercase tracking-[0.4em] text-gold mb-6">
         — Chapter III. The Craft
       </div>
-      <h2 class="font-display text-5xl lg:text-6xl leading-tight">
+      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl leading-tight">
         Four <em class="italic text-gold">core disciplines</em>,
         <br />
         practised with patience.
@@ -41,7 +41,7 @@ const arts = [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {
         arts.map((art, idx) => (
-          <article class="group relative border border-gold/30 bg-card/60 p-8 hover:border-gold transition-colors">
+          <article class="group relative border border-gold/30 bg-card/60 p-6 md:p-8 hover:border-gold transition-colors">
             <div class="absolute -top-3 left-6 bg-background px-3 font-mono text-[10px] uppercase tracking-[0.3em] text-gold">
               {String(idx + 1).padStart(2, "0")}
             </div>
@@ -65,7 +65,7 @@ const arts = [
     </div>
   </div>
 
-  <div class="mt-24 border-y border-gold/20 py-8 overflow-hidden">
+  <div class="mt-16 md:mt-24 border-y border-gold/20 py-6 md:py-8 overflow-hidden">
     <div
       class="flex whitespace-nowrap animate-marquee font-display text-3xl md:text-5xl text-gold/60 gap-12"
     >
