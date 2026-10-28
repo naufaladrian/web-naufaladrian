@@ -61,7 +61,7 @@ export const cases: CaseFile[] = [
       "Developed the frontend for the TeaLinux OS installer using Svelte and Tauri. Seamlessly integrated an intuitive interface with core system logic written in Rust for a precise and efficient setup process.",
     plates: [
       {
-        src: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=1280&q=80", // Ganti dengan screenshot aslimu nanti
+        src: "/images/cases/tealinux_installer.png",
         caption: "The installation interface - guiding the user into the machine.",
       },
     ],
@@ -93,7 +93,7 @@ export const cases: CaseFile[] = [
       "Engineered a secure content management system for daily news operations. Built with Next.js and strict role-based access control (RBAC) to ensure administrators can safely catalogue and publish records.",
     plates: [
       {
-        src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1280&q=80", // Ganti dengan screenshot aslimu nanti
+        src: "/images/cases/tvku_admin.png",
         caption: "The editorial ledger — where chronicles are drafted and sealed.",
       },
     ],
