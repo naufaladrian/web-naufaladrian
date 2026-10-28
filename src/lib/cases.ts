@@ -25,13 +25,40 @@ export type CaseFile = {
 export const cases: CaseFile[] = [
   {
     no: "N° 001",
+    slug: "doscom-mentorship",
+    year: "2024",
+    title: "DOSCOM University Mentorship",
+    kind: "Community Architecture",
+    stack: ["React", "Tailwind", "REST API"],
+    excerpt:
+      "Organized programming workshops and mentored participants in React and Tailwind CSS. A collaborative effort to draft clear technical blueprints and build a solid foundation for future developers.",
+    plates: [],
+    chronicle: [
+      "Beyond the terminal, the craft of software engineering is kept alive by teaching it to others. As Head of the Programming Division at DOSCOM, I led the architectural efforts for our educational initiatives.",
+      "I organized internal development projects and mentored participants in the fundamentals of React JS and Tailwind CSS for the Docom University and OOTS events.",
+      "To provide hands-on experience, we built interfaces based on provided UI/UX designs and integrated them with real-world REST APIs.",
+      "It was a practice in translating complex logic into plain sentences, ensuring knowledge endures beyond a single academic season."
+    ],
+    role: "Head of Programming Division",
+    status: "Archived - Legacy Preserved",
+    ledger: [
+      "Technical mentorship in React and Git",
+      "UI/UX to code translation strategies",
+      "REST API integration workshops",
+      "Curriculum and event organization"
+    ],
+    quote: "Knowledge, like open-source code, only survives when it is freely distributed.",
+    outcome: "Successfully guided multiple cohorts of students in establishing a solid foundation in frontend development."
+  },
+  {
+    no: "N° 002",
     slug: "tealinux-os-installer",
     year: "2025",
     title: "TeaLinux OS Installer",
     kind: "Desktop Instrument",
     stack: ["Svelte", "Tauri", "Rust", "TailwindCSS"],
     excerpt:
-      "A lightweight threshold bridging an elegant interface with the deep machinery of an open-source operating system.",
+      "Developed the frontend for the TeaLinux OS installer using Svelte and Tauri. Seamlessly integrated an intuitive interface with core system logic written in Rust for a precise and efficient setup process.",
     plates: [
       {
         src: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=1280&q=80", // Ganti dengan screenshot aslimu nanti
@@ -56,14 +83,14 @@ export const cases: CaseFile[] = [
     outcome: "Successfully deployed as the primary installation interface for the TeaLinux OS community."
   },
   {
-    no: "N° 002",
+    no: "N° 003",
     slug: "tvku-admin-panel",
     year: "2025",
     title: "TVKU Admin Panel",
     kind: "Web Architecture",
     stack: ["Next.js", "TailwindCSS", "RBAC"],
     excerpt:
-      "A secure vault constructed to manage the daily flow of news chronicles, guarded by strict role-based protocols.",
+      "Engineered a secure content management system for daily news operations. Built with Next.js and strict role-based access control (RBAC) to ensure administrators can safely catalogue and publish records.",
     plates: [
       {
         src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1280&q=80", // Ganti dengan screenshot aslimu nanti
@@ -88,14 +115,14 @@ export const cases: CaseFile[] = [
     outcome: "Empowered the TVKU editorial team to publish and archive content securely and efficiently."
   },
   {
-    no: "N° 003",
+    no: "N° 004",
     slug: "azura-code-bank",
     year: "2025",
-    title: "Azura Labs Code Bank",
+    title: "Code Bank Master Data",
     kind: "Web Application",
     stack: ["Next.js", "REST API", "Git"],
     excerpt:
-      "A centralized sanctuary for code artifacts and master data. Architected to silently ferry RESTful correspondences.",
+      "Designed a structured platform for managing code bank master data using Next.js. Collaborated on implementing RESTful APIs to maintain a reliable, well-documented repository for the challenge system.",
     plates: [],
     chronicle: [
       "During my tenure at Azura Labs, the objective was to consolidate fragmented technical tests into a unified, reliable platform.",
@@ -113,32 +140,5 @@ export const cases: CaseFile[] = [
     ],
     quote: "A code bank is a library of logic; it must be cataloged with absolute precision.",
     outcome: "Delivered a structured platform that reliably supported the technical challenge ecosystem."
-  },
-  {
-    no: "N° 004",
-    slug: "doscom-mentorship",
-    year: "2024",
-    title: "DOSCOM Mentorship Hub",
-    kind: "Community Architecture",
-    stack: ["React", "Tailwind", "REST API"],
-    excerpt:
-      "A collective endeavor to guide new wanderers through the syntax of modern interfaces. Forged through shared blueprints.",
-    plates: [],
-    chronicle: [
-      "Beyond the terminal, the craft of software engineering is kept alive by teaching it to others. As Head of the Programming Division at DOSCOM, I led the architectural efforts for our educational initiatives.",
-      "I organized internal development projects and mentored participants in the fundamentals of React JS and Tailwind CSS for the Docom University and OOTS events.",
-      "To provide hands-on experience, we built interfaces based on provided UI/UX designs and integrated them with real-world REST APIs.",
-      "It was a practice in translating complex logic into plain sentences, ensuring knowledge endures beyond a single academic season."
-    ],
-    role: "Head of Programming Division",
-    status: "Archived - Legacy Preserved",
-    ledger: [
-      "Technical mentorship in React and Git",
-      "UI/UX to code translation strategies",
-      "REST API integration workshops",
-      "Curriculum and event organization"
-    ],
-    quote: "Knowledge, like open-source code, only survives when it is freely distributed.",
-    outcome: "Successfully guided multiple cohorts of students in establishing a solid foundation in frontend development."
   }
 ];
