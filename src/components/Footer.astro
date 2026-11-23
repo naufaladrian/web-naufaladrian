@@ -1,13 +1,39 @@
----
-import { getCurrentYearRoman } from "../utils/year";
----
-
-<footer class="border-t border-gold/20 py-10">
-  <div
-    class="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-6 text-[10px] uppercase tracking-[0.35em] text-muted-foreground font-mono"
-  >
-    <span>© MCMXCIX-{getCurrentYearRoman()} · Naufal Adrian</span>
-    <span class="text-gold">✦ Kept in good order ✦</span>
-    <span>Volume I · First Impression</span>
+<footer class="
+  py-7 px-[clamp(22px,5vw,75px)] flex items-center justify-between gap-6 border-t border-t-white/12
+  bg-[#0d0e0e] text-white/40 font-mono text-[9px] tracking-[0.06em] tablet:flex-wrap
+  phone:text-[8px] phone:gap-3.5
+">
+  <div class="flex items-center gap-3 text-white">
+    <span
+      class="relative inline-flex w-5.5 h-6.5 items-end gap-[3px] origin-left scale-[0.72] -skew-x-18"
+      aria-hidden="true"
+    >
+      <span class="block bg-red w-[5px] h-3"></span>
+      <span class="block bg-red w-[5px] h-[21px]"></span>
+      <span class="block bg-red w-[5px] h-4"></span>
+    </span>
+    <span>NAUFAL ADRIAN</span>
+  </div>
+  <p class="tablet:order-3 tablet:w-full tablet:m-0">
+    Software Engineer · Available for selected work
+  </p>
+  <div class="flex gap-5 phone:gap-3">
+    <a
+      class="hover:text-red focus-visible:text-red"
+      href="mailto:naufal.adrian904@gmail.com"
+    >
+      Email
+    </a>
+    <a
+      class="hover:text-red focus-visible:text-red"
+      href="https://github.com/naufaladrian"
+      target="_blank"
+      rel="noreferrer"
+    >
+      GitHub
+    </a>
+    <a class="hover:text-red focus-visible:text-red" href="#top">
+      Back to top
+    </a>
   </div>
 </footer>

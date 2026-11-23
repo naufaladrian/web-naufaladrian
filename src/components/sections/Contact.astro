@@ -1,0 +1,259 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../../assets/images/portrait.jpg";
+import street from "../../assets/images/hero.jpg";
+const channel =
+  "channel relative pb-10 outline-offset-10 compact:col-start-1 compact:w-[min(74%,250px)] compact:pb-4";
+const caption = "caption relative block -mt-[1.9rem]";
+const channelName = "block w-max tracking-[-0.065em]";
+const channelDetail =
+  "mt-[0.6rem] block font-mono text-[10px] leading-[1.5] text-white/72 compact:wrap-anywhere";
+---
+
+<section
+  class="
+    contact section-panel isolate grid content-center overflow-hidden bg-ink text-white pt-28 pb-20
+    px-[9vw] bg-(image:--hero-background) compact:pb-12 compact:px-[12vw]
+  "
+  id="contact"
+  data-section
+  aria-labelledby="contact-title"
+>
+  <div
+    class="hero-noise bg-size-[165px] inset-0 animate-none opacity-13"
+    aria-hidden="true"
+  ></div>
+  <h2 class="section-index light m-0 font-normal" id="contact-title">
+    05 / Contact
+  </h2>
+  <div class="
+    w-[min(100%,1450px)] m-auto grid grid-cols-3 gap-y-[clamp(2rem,5vh,4rem)] justify-items-center
+    compact:grid-cols-1 compact:gap-y-8
+  ">
+    <a
+      class:list={[channel, "email w-[min(86%,260px)] justify-self-start"]}
+      href="mailto:naufal.adrian904@gmail.com"
+    >
+      <span
+        class="
+          composition block relative transition-transform duration-350 ease-portfolio aspect-[0.87]
+          motion-reduce:transition-none
+        "
+        aria-hidden="true"
+      >
+        <Image
+          class="print block relative size-full object-cover grayscale-85 object-[center_36%]"
+          src={portrait}
+          width={520}
+          alt=""
+        />
+        <span class="
+          envelope absolute -right-[13%] bottom-[7%] w-[55%] aspect-[1.72] rotate-12 border
+          border-paper-dark
+        "></span>
+      </span>
+      <span class:list={[caption, "ml-[26%] compact:ml-[12%]"]}>
+        <strong class={channelName}>Email</strong>
+        <small class={channelDetail}>naufal.adrian904@gmail.com</small>
+      </span>
+    </a>
+
+    <a
+      class:list={[
+        channel,
+        "github w-[min(100%,320px)] col-start-3 self-center compact:justify-self-end",
+      ]}
+      href="https://github.com/naufaladrian"
+    >
+      <span
+        class="
+          composition block relative transition-transform duration-350 ease-portfolio aspect-[1.32]
+          motion-reduce:transition-none
+        "
+        aria-hidden="true"
+      >
+        <Image
+          class="print block relative size-full object-cover grayscale-85"
+          src={street}
+          width={720}
+          alt=""
+        />
+        <img
+          class="
+            shadow-[3px_5px_9px_#0007] absolute w-[47%] -right-[8%] bottom-[1%] border-4
+            border-paper -rotate-8
+          "
+          src="/images/cases/tealinux_installer.png"
+          alt=""
+          loading="lazy"
+        />
+      </span>
+      <span class:list={[caption, "-ml-[5%]"]}>
+        <strong class={channelName}>GitHub</strong>
+        <small class={channelDetail}>@naufaladrian</small>
+      </span>
+    </a>
+
+    <a
+      class:list={[
+        channel,
+        "linkedin w-[min(88%,270px)] col-start-2 compact:justify-self-center",
+      ]}
+      href="https://www.linkedin.com/in/m-naufal-adrian-pratama/"
+    >
+      <span
+        class="
+          composition block relative transition-transform duration-350 ease-portfolio aspect-[1.24]
+          motion-reduce:transition-none
+        "
+        aria-hidden="true"
+      >
+        <Image
+          class="
+            print block relative w-[81%] h-full object-cover grayscale-85 object-[11%_center]
+            brightness-110
+          "
+          src={street}
+          width={520}
+          alt=""
+        />
+        <span class="
+          record absolute -right-[12%] top-[9%] w-[70%] aspect-square grid place-items-center
+          rounded-full
+        ">
+          <i class="
+            grid place-items-center w-[32%] aspect-square border-2 border-red-deep rounded-full
+            bg-ink-soft text-red italic font-serif font-normal text-[13px] leading-[normal]
+          ">
+            NA
+          </i>
+        </span>
+      </span>
+      <span class:list={[caption, "-ml-[5%]"]}>
+        <strong class={channelName}>LinkedIn</strong>
+        <small class={channelDetail}>M Naufal Adrian Pratama Putra</small>
+      </span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .contact::before,
+  .contact::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 130%;
+    height: 170%;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .contact::before {
+    left: -53%;
+    bottom: 35%;
+    transform: rotate(-17deg);
+  }
+  .contact::after {
+    right: -55%;
+    top: -42%;
+    transform: rotate(27deg);
+  }
+  .composition::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1px solid color-mix(in srgb, var(--color-red) 58%, transparent);
+    transform: rotate(-4deg);
+  }
+  .email .print,
+  .email .composition::before {
+    border-radius: 52% 52% 16% 16% / 40% 40% 10% 10%;
+  }
+  .email .composition::before {
+    transform: translate(4px, 2px) rotate(7deg);
+  }
+  .envelope {
+    box-shadow: 0 6px 12px #0007;
+    background:
+      linear-gradient(
+          144deg,
+          transparent 49%,
+          var(--color-line-dark) 50%,
+          transparent 51%
+        )
+        left top / 50% 100% no-repeat,
+      linear-gradient(
+          216deg,
+          transparent 49%,
+          var(--color-line-dark) 50%,
+          transparent 51%
+        )
+        right top / 50% 100% no-repeat,
+      linear-gradient(20deg, var(--color-paper-dark), var(--color-paper));
+  }
+  .envelope::after {
+    content: "N";
+    position: absolute;
+    inset: 37% auto auto 42%;
+    display: grid;
+    place-items: center;
+    width: 19%;
+    aspect-ratio: 1;
+    border-radius: 48% 53% 46% 49%;
+    color: var(--color-ink);
+    background: var(--color-red);
+    box-shadow:
+      inset 0 0 0 2px var(--color-red-deep),
+      1px 2px 3px #0006;
+    font: italic 12px var(--font-serif);
+  }
+  .github .composition::before {
+    transform: translate(5px, -3px);
+  }
+  .linkedin .composition::before {
+    right: 17%;
+  }
+  .record {
+    box-shadow: 1px 3px 10px #0009;
+    background:
+      repeating-radial-gradient(
+        circle,
+        transparent 0 2px,
+        #ffffff0c 2.5px,
+        transparent 3px
+      ),
+      conic-gradient(
+        from 25deg,
+        #171717,
+        #4c4a46 12%,
+        #191919 25%,
+        #111 42%,
+        #474541 61%,
+        #181818 78%,
+        #171717
+      );
+  }
+  .caption strong {
+    font: small-caps 400 clamp(2.5rem, 4.1vw, 4.6rem)/0.98 var(--font-serif);
+    text-shadow: 0 2px 12px var(--color-ink);
+  }
+  .caption strong::first-letter {
+    font-size: 1.35em;
+  }
+  .caption strong::after {
+    content: "✦" / "";
+    color: var(--color-red);
+    margin-left: 0.45em;
+    font: 0.29em var(--font-serif);
+    vertical-align: middle;
+  }
+  @media (hover: hover) {
+    .channel:hover .composition {
+      transform: translateY(-5px) rotate(-1deg);
+    }
+    .channel:hover strong {
+      color: var(--color-red);
+    }
+  }
+</style>
