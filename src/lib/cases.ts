@@ -1,75 +1,80 @@
-// src/lib/cases.ts
-
 export type CasePlate = {
   src: string;
+  width: number;
+  height: number;
   caption: string;
 };
 
 export type CaseFile = {
-  no: string;
   slug: string;
   year: string;
   title: string;
   kind: string;
   stack: string[];
   excerpt: string;
+  feature?: {
+    category: string;
+    visual: string;
+    initials: string;
+    description: string;
+  };
   plates: CasePlate[];
   chronicle: string[];
   role: string;
   status: string;
   ledger: string[];
-  quote: string;
   outcome: string;
 };
 
 export const cases: CaseFile[] = [
   {
-    no: "N° 001",
     slug: "doscom-mentorship",
     year: "2024",
     title: "DOSCOM University Mentorship",
-    kind: "Community Architecture",
+    kind: "Mentorship",
     stack: ["React", "Tailwind", "REST API"],
     excerpt:
-      "Organized programming workshops and mentored participants in React and Tailwind CSS. A collaborative effort to draft clear technical blueprints and build a solid foundation for future developers.",
+      "Organized programming workshops and mentored participants in React and Tailwind CSS.",
     plates: [],
     chronicle: [
-      "Beyond the terminal, the craft of software engineering is kept alive by teaching it to others. As Head of the Programming Division at DOSCOM, I led the architectural efforts for our educational initiatives.",
-      "I organized internal development projects and mentored participants in the fundamentals of React JS and Tailwind CSS for the Docom University and OOTS events.",
-      "To provide hands-on experience, we built interfaces based on provided UI/UX designs and integrated them with real-world REST APIs.",
-      "It was a practice in translating complex logic into plain sentences, ensuring knowledge endures beyond a single academic season."
+      "I led the Programming Division at DOSCOM and organized workshops for DOSCOM University and OOTS. Participants used React and Tailwind CSS to turn interface designs into working pages and connect them to REST APIs.",
     ],
     role: "Head of Programming Division",
-    status: "Archived - Legacy Preserved",
+    status: "Completed",
     ledger: [
       "Technical mentorship in React and Git",
       "UI/UX to code translation strategies",
       "REST API integration workshops",
-      "Curriculum and event organization"
+      "Curriculum and event organization",
     ],
-    quote: "Knowledge, like open-source code, only survives when it is freely distributed.",
-    outcome: "Successfully guided multiple cohorts of students in establishing a solid foundation in frontend development."
+    outcome:
+      "Successfully guided multiple cohorts of students in establishing a solid foundation in frontend development.",
   },
   {
-    no: "N° 002",
     slug: "tealinux-os-installer",
+    feature: {
+      category: "Desktop application",
+      visual: "visual-tealinux",
+      initials: "TL",
+      description:
+        "A Svelte and Tauri installer interface connected to system-level Rust logic for the TeaLinux operating system.",
+    },
     year: "2025",
     title: "TeaLinux OS Installer",
-    kind: "Desktop Instrument",
+    kind: "Desktop app",
     stack: ["Svelte", "Tauri", "Rust", "TailwindCSS"],
     excerpt:
-      "Developed the frontend for the TeaLinux OS installer using Svelte and Tauri. Seamlessly integrated an intuitive interface with core system logic written in Rust for a precise and efficient setup process.",
+      "Built a Svelte and Tauri frontend integrated with system-level Rust logic.",
     plates: [
       {
         src: "/images/cases/tealinux_installer.png",
-        caption: "The installation interface - guiding the user into the machine.",
+        width: 2160,
+        height: 1440,
+        caption: "TeaLinux OS installation interface.",
       },
     ],
     chronicle: [
-      "Building an operating system installer requires a delicate balance: the interface must be inviting and simple, while the underlying logic handles profound system-level operations.",
-      "For the TeaLinux OS, I architected the frontend as a lightweight desktop application utilizing Tauri and Svelte. The goal was to discard the heavy footprint of traditional web-wrapped desktop apps.",
-      "Through Tauri's command API, the seamless UI-styled precisely with TailwindCSS-communicated directly with the core backend written in Rust. Every button press quietly invoked secure system commands.",
-      "Working within a team-based open-source workflow taught me that a good codebase is like a well-kept archive: version-controlled carefully via Git, rigorously reviewed, and built to endure."
+      "I built the installer frontend in Svelte and styled the setup screens with Tailwind CSS. The interface uses Tauri commands to call the Rust backend that performs the installation. I collaborated with the TeaLinux team through Git and code review.",
     ],
     role: "Frontend Developer",
     status: "Shipped - Open Source",
@@ -77,31 +82,36 @@ export const cases: CaseFile[] = [
       "System-level communication via Tauri command API",
       "Responsive setup UI translated from design specs",
       "Seamless integration with Rust backend logic",
-      "Open-source collaboration and code reviews"
+      "Open-source collaboration and code reviews",
     ],
-    quote: "An installer should be a quiet usher, guiding the user into the system without making a scene.",
-    outcome: "Successfully deployed as the primary installation interface for the TeaLinux OS community."
+    outcome:
+      "Successfully deployed as the primary installation interface for the TeaLinux OS community.",
   },
   {
-    no: "N° 003",
     slug: "tvku-admin-panel",
+    feature: {
+      category: "Admin system",
+      visual: "visual-tvku",
+      initials: "TV",
+      description:
+        "A Next.js content management system with role-based access control.",
+    },
     year: "2025",
     title: "TVKU Admin Panel",
-    kind: "Web Architecture",
+    kind: "Admin system",
     stack: ["Next.js", "TailwindCSS", "RBAC"],
     excerpt:
-      "Engineered a secure content management system for daily news operations. Built with Next.js and strict role-based access control (RBAC) to ensure administrators can safely catalogue and publish records.",
+      "Built a Next.js content management system with role-based access control.",
     plates: [
       {
         src: "/images/cases/tvku_admin.png",
-        caption: "The editorial ledger — where chronicles are drafted and sealed.",
+        width: 1361,
+        height: 762,
+        caption: "TVKU content management dashboard.",
       },
     ],
     chronicle: [
-      "A news broadcasting network generates a relentless flow of information. Managing this flow requires a robust and highly organized digital infrastructure.",
-      "I engineered a fully functional admin panel for TVKU's news portal using Next.js. The architecture was designed around strict Role-Based Access Control (RBAC), ensuring that administrators, editors, and writers interacted only with the tools meant for their station.",
-      "The interface facilitated dynamic user management and streamlined CRUD operations for daily articles. Every piece of news could be safely drafted, updated, and archived without friction.",
-      "Responsive design principles were enforced throughout the build, ensuring the editorial team could manage the news cycle from any device, at any hour."
+      "I built a Next.js admin panel for the TVKU news portal. Administrators manage accounts and permissions, while editors and writers use role-specific tools to draft, update, and archive articles across screen sizes.",
     ],
     role: "Web Developer",
     status: "Deployed - Production",
@@ -109,26 +119,29 @@ export const cases: CaseFile[] = [
       "Role-Based Access Control (RBAC) implementation",
       "Dynamic user and permissions management",
       "Streamlined CRUD functionality for news articles",
-      "Responsive design across diverse screen sizes"
+      "Responsive design across diverse screen sizes",
     ],
-    quote: "To manage the news is to manage time itself; the tools must be faster than the printing press.",
-    outcome: "Empowered the TVKU editorial team to publish and archive content securely and efficiently."
+    outcome:
+      "Empowered the TVKU editorial team to publish and archive content securely and efficiently.",
   },
   {
-    no: "N° 004",
     slug: "azura-code-bank",
+    feature: {
+      category: "Data platform",
+      visual: "visual-codebank",
+      initials: "CB",
+      description:
+        "A master data platform with Next.js interfaces and REST APIs.",
+    },
     year: "2025",
     title: "Code Bank Master Data",
-    kind: "Web Application",
+    kind: "Data platform",
     stack: ["Next.js", "REST API", "Git"],
     excerpt:
-      "Designed a structured platform for managing code bank master data using Next.js. Collaborated on implementing RESTful APIs to maintain a reliable, well-documented repository for the challenge system.",
+      "Designed a Next.js platform and REST APIs for reliable master data management.",
     plates: [],
     chronicle: [
-      "During my tenure at Azura Labs, the objective was to consolidate fragmented technical tests into a unified, reliable platform.",
-      "I designed and implemented a web application dedicated to managing code bank master data. Utilizing Next.js, the system provided a clean, responsive interface for overseeing complex datasets.",
-      "Collaboration was key. Working closely with the team, we architected RESTful APIs that allowed the challenge platform website to securely retrieve and evaluate coding tasks.",
-      "The result was a well-documented repository that treated master data with the precision and restraint it required."
+      "During my internship at Azura Labs, I built a Next.js interface for managing coding tasks. I worked with the team on REST APIs that let the challenge platform retrieve tasks from a shared repository.",
     ],
     role: "Software Engineer Intern",
     status: "Completed - Internal System",
@@ -136,9 +149,9 @@ export const cases: CaseFile[] = [
       "Master data management architecture",
       "RESTful API design and integration",
       "Systematic data retrieval protocols",
-      "Collaborative version control workflows"
+      "Collaborative version control workflows",
     ],
-    quote: "A code bank is a library of logic; it must be cataloged with absolute precision.",
-    outcome: "Delivered a structured platform that reliably supported the technical challenge ecosystem."
-  }
+    outcome:
+      "Delivered a structured platform that reliably supported the technical challenge ecosystem.",
+  },
 ];

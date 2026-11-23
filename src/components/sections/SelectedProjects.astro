@@ -1,0 +1,182 @@
+---
+import { cases } from "../../lib/cases";
+const featuredProjects = cases.flatMap((project) =>
+  project.feature
+    ? [
+        {
+          ...project.feature,
+          slug: project.slug,
+          title: project.title,
+          year: project.year,
+        },
+      ]
+    : [],
+);
+---
+
+<section
+  class="
+    section-panel selected-projects min-h-[900px] pt-[135px] pb-20.5 px-[clamp(22px,6vw,100px)]
+    bg-ink text-white overflow-hidden relative tablet:px-[clamp(22px,7vw,70px)] phone:min-h-[1050px]
+    phone:pt-[105px]
+  "
+  id="arts"
+  data-section
+  aria-labelledby="arts-title"
+>
+  <div class="section-index light">03 / selected projects</div>
+  <div class="
+    reveal relative z-1 max-w-[1240px] mx-auto flex justify-between items-end gap-12.5 mt-[65px]
+    mb-15.5 tablet:block tablet:mt-[55px] phone:mt-10.5 phone:mb-10.5
+  ">
+    <div>
+      <p class="eyebrow">
+        <span class="eyebrow-line"></span> Selected projects
+      </p>
+      <h2
+        class="section-title text-[clamp(58px,7vw,106px)] leading-[0.84] mt-4.5 phone:text-[58px]"
+        id="arts-title"
+      >
+        Work that
+        <br />
+        <em>ships.</em>
+      </h2>
+    </div>
+    <p class="
+      max-w-[330px] mt-0 mb-2 mx-0 font-serif font-normal text-[13px] leading-[1.8] text-white/62
+      tablet:mt-7
+    ">
+      A focused selection of projects where I worked across product interfaces,
+      desktop tooling, and data systems.
+    </p>
+  </div>
+  <div class="
+    relative z-1 max-w-[1240px] mx-auto grid grid-cols-[1.35fr_1fr_1fr] gap-4.5 items-stretch
+    tablet:grid-cols-[1fr_1fr] phone:block
+  ">
+    {featuredProjects.map((project, index) => (
+      <article
+        class:list={[
+          "transition-[transform,border-color,background] duration-300 ease-[ease]",
+          "hover:-translate-y-2 border border-white/18 bg-white/[0.045] min-h-[420px] flex",
+          "flex-col hover:border-red hover:bg-white/8 phone:min-h-0 phone:mb-[15px]",
+          "reveal",
+          {
+            "tablet:col-span-full": index === 0,
+            "reveal-delay-1": index === 1,
+            "reveal-delay-2": index === 2,
+          },
+        ]}
+      >
+        <div
+          class:list={[
+            "selected-card-visual h-[210px] phone:h-[150px] relative overflow-hidden grid",
+            "place-items-center border-b border-b-white/16",
+            project.visual,
+            { "tablet:h-60": index === 0 },
+          ]}
+        >
+          <span class="relative z-1 italic font-serif font-normal text-[80px] leading-none text-paper">
+            {project.initials}
+          </span>
+          <i class="
+            absolute top-[15px] right-[17px] font-mono font-normal text-[10px] leading-[normal]
+            text-red not-italic
+          ">
+            {String(index + 1).padStart(2, "0")}
+          </i>
+        </div>
+        <div class="pt-5.5 pb-[25px] px-5.5 flex flex-1 flex-col phone:p-4.5">
+          <p class="
+            font-mono font-normal text-[9px] leading-[normal] tracking-[0.1em] uppercase text-red
+            mt-0 mb-3 mx-0
+          ">
+            {project.category} · {project.year}
+          </p>
+          <h3 class="font-serif font-normal text-[25px] leading-[1.08] mt-0 mb-[13px] mx-0 phone:text-[22px]">
+            {project.title}
+          </h3>
+          <p class="font-serif font-normal text-[12px] leading-[1.7] text-white/62 m-0 phone:text-[11px]">
+            {project.description}
+          </p>
+          <a href={`/casefiles/${project.slug}/`} class="selected-link">
+            {index === 0 ? "Read project details" : "Project details"}{" "}
+            <span>↗</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="
+    relative z-1 max-w-[1240px] mx-auto flex justify-between items-center border-t border-t-white/18
+    mt-10 pt-4.5 font-mono font-normal text-[9px] leading-[normal] tracking-[0.1em] uppercase
+    text-white/50 phone:grid phone:grid-cols-2 phone:gap-3 phone:text-[7px]
+  ">
+    <span>01—03</span>
+    <span>Interfaces · Systems · APIs</span>
+    <a class="text-red phone:col-span-full" href="#experience">
+      View work experience ↗
+    </a>
+  </div>
+</section>
+
+<style>
+  .selected-projects::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.38;
+    background:
+      radial-gradient(
+        circle at 85% 20%,
+        rgba(222, 91, 70, 0.18),
+        transparent 28%
+      ),
+      linear-gradient(
+        110deg,
+        transparent 0 62%,
+        rgba(243, 240, 232, 0.04) 62.1% 62.2%,
+        transparent 62.3%
+      );
+  }
+  .selected-card-visual::before,
+  .selected-card-visual::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(243, 240, 232, 0.22);
+    border-radius: 50%;
+  }
+  .selected-card-visual::before {
+    width: 190px;
+    height: 190px;
+  }
+  .selected-card-visual::after {
+    width: 280px;
+    height: 280px;
+  }
+  .visual-tealinux {
+    background: linear-gradient(145deg, #303937, #111616);
+  }
+  .visual-tealinux::before {
+    border-color: rgba(222, 91, 70, 0.7);
+    transform: rotate(35deg);
+  }
+  .visual-tvku {
+    background: linear-gradient(145deg, #1e292a, #0c1010);
+  }
+  .visual-tvku span {
+    font-style: normal;
+    font-family: var(--font-sans);
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: -0.12em;
+  }
+  .visual-codebank {
+    background: linear-gradient(145deg, #2b2b28, #111313);
+  }
+  .visual-codebank::before {
+    border-radius: 0;
+    transform: rotate(45deg);
+    border-color: rgba(222, 91, 70, 0.6);
+  }
+</style>
