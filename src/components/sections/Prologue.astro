@@ -1,93 +1,114 @@
----
-import { Image } from "astro:assets";
-import portraitImg from "../../assets/images/portrait.jpg";
-import { getCurrentYear } from "../../utils/year";
----
-
-<section id="prologue" class="snap-slide relative flex items-center py-16 md:py-24">
+<section
+  class="
+    section-panel min-h-[850px] pt-[135px] pb-27.5 px-[clamp(22px,9vw,145px)] bg-paper text-ink
+    overflow-hidden tablet:px-[clamp(22px,7vw,70px)] phone:pt-27.5 phone:min-h-[760px]
+  "
+  id="prologue"
+  data-section
+  aria-labelledby="prologue-title"
+>
   <div
-    class="slide-stage mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 sm:px-6 lg:grid-cols-12 lg:gap-16"
-  >
-    <div class="lg:col-span-5 relative">
-      <div class="relative animate-float-slow">
-        <div class="absolute -inset-4 border border-gold/40"></div>
-        <Image
-          priority
-          src={portraitImg}
-          alt="Portrait of Developer at his writing desk"
-          class="relative w-full object-cover sepia-[0.15] contrast-105"
-          loading="lazy"
-          width={912}
-          height={1200}
-        />
-        <div
-          class="absolute -bottom-5 right-0 bg-background border border-gold/60 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.22em] text-gold sm:-bottom-6 sm:-right-6 sm:px-6 sm:py-3 sm:text-[10px] sm:tracking-[0.3em]"
-        >
-          Portrait, c. {getCurrentYear()}
-        </div>
+    class="backstory-paper absolute inset-0 opacity-32"
+    aria-hidden="true"
+  ></div>
+  <div class="section-index">02 / about</div>
+  <div class="
+    relative grid grid-cols-[140px_minmax(300px,630px)_1fr] gap-[clamp(35px,7vw,120px)]
+    max-w-[1180px] my-0 mx-auto items-center min-h-[600px] tablet:grid-cols-[72px_1fr] tablet:gap-7
+    phone:grid-cols-[30px_1fr] phone:gap-4.5 phone:min-h-[560px]
+  ">
+    <div class="reveal h-full flex flex-col justify-between items-start">
+      <p class="
+        [writing-mode:vertical-rl] rotate-180 font-mono text-[9px] uppercase tracking-[0.12em]
+        text-ink/46 m-0 phone:text-[8px]
+      ">
+        Profile and working approach
+      </p>
+      <div class="
+        border border-ink/25 size-19.5 grid place-items-center text-center font-mono text-[7px]
+        tracking-[0.12em] leading-[1.1] -rotate-11 text-ink/57 phone:w-[51px] phone:h-[51px]
+        phone:text-[5px]
+      ">
+        NA
+        <br />
+        <strong class="font-serif text-[25px] text-red font-normal leading-[0.7] phone:text-[18px]">
+          ABOUT
+        </strong>
+        <br />
+        2026
       </div>
     </div>
-
-    <div class="lg:col-span-7">
-      <div class="text-xs uppercase tracking-[0.4em] text-gold mb-6">
-        — Chapter I. Prologue
-      </div>
-      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl leading-tight">
-        A quiet trade,
+    <div class="reveal reveal-delay-1 pt-[25px] phone:pt-0">
+      <p class="eyebrow dark">
+        <span class="eyebrow-line"></span> Prologue / Naufal Adrian
+      </p>
+      <h2 class="section-title" id="prologue-title">
+        Software
         <br />
-        practised at <em class="italic text-gold">odd hours</em>.
+        <em>engineer.</em>
       </h2>
-      <div
-        class="mt-10 space-y-6 font-body text-lg leading-relaxed text-muted-foreground"
+      <p class="
+        max-w-[480px] font-serif text-[13px] leading-[1.95] text-ink/68 mt-6.5 mb-0 mx-0
+        phone:text-[12px] phone:leading-[1.8]
+      ">
+        I study Informatics Engineering at Universitas Dian Nuswantoro and build
+        responsive web applications with modern JavaScript frameworks.
+      </p>
+      <p class="
+        max-w-[480px] font-serif text-[13px] leading-[1.95] text-ink/68 mt-6.5 mb-0 mx-0 mt-[15px]
+        phone:text-[12px] phone:leading-[1.8]
+      ">
+        My work includes desktop tools with Svelte and Tauri, secure admin
+        systems with Next.js, and REST APIs for data-driven applications. I also
+        mentor developers in React and contribute to open-source projects.
+      </p>
+      <a
+        class="
+          button mt-7.5 bg-ink text-paper hover:bg-red focus-visible:bg-red hover:text-ink
+          focus-visible:text-ink
+        "
+        href="#arts"
       >
-        <div
-          class="mt-10 space-y-6 font-body text-lg leading-relaxed text-muted-foreground"
-        >
-          <p>
-            I have kept a quiet workshop of logic and syntax, grounded in my
-            studies as an Informatics Engineering student at Universitas Dian
-            Nuswantoro. What began as an academic pursuit has evolved into a
-            meticulous practice of building responsive web applications using
-            modern technologies.
-          </p>
-          <p>
-            My instruments are modern, yet my philosophy relies on precision. I
-            have forged desktop tools connecting Svelte interfaces to
-            system-level logic via Tauri, and architected secure, role-based
-            networks for entities like TVKU and Azura Labs utilizing
-            Next.js. From crafting RESTful APIs to structuring dynamic
-            user interfaces, I treat every deployment as a letter I
-            would rather not take back.
-          </p>
-          <p>
-            Beyond the terminal, I dedicate my hours to guiding fellow
-            wanderers serving as a mentor in React and open-source
-            collaboration. Should you require a dedicated developer
-            with a steady hand and a collaborative mindset, I am at
-            your correspondence.
-          </p>
-        </div>
-      </div>
-
-      <dl
-        class="mt-10 grid grid-cols-2 gap-x-5 gap-y-7 sm:mt-12 sm:gap-x-8 sm:gap-y-8 sm:grid-cols-4 border-t border-gold/30 pt-8 sm:pt-10"
-      >
-        {
-          [
-            ["02", "Years at the desk"],
-            ["04", "Professional Chapters"],
-            ["02", "Languages spoken"],
-            ["∞", "Cups of coffee"],
-          ].map(([n, label]) => (
-            <div>
-              <dt class="font-display text-4xl sm:text-5xl text-gold">{n}</dt>
-              <dd class="mt-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:text-[11px] sm:tracking-[0.3em]">
-                {label}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
+        View selected work <span>↗</span>
+      </a>
+    </div>
+    <div class="
+      reveal reveal-delay-2 self-start justify-self-end mt-20 text-right text-red tablet:absolute
+      tablet:-right-2.5 tablet:-top-6 tablet:opacity-45 phone:hidden
+    ">
+      <span class="
+        block font-serif italic text-[clamp(130px,17vw,270px)] leading-[0.7] font-normal
+        tracking-[-0.16em]
+      ">
+        02
+      </span>
+      <small class="block font-mono text-[9px] leading-[1.35] tracking-[0.14em] uppercase text-ink/55 mt-7.5">
+        years
+        <br />
+        building
+      </small>
     </div>
   </div>
 </section>
+
+<style>
+  .backstory-paper {
+    background-image:
+      radial-gradient(
+        ellipse at 10% 40%,
+        rgba(222, 91, 70, 0.18),
+        transparent 30%
+      ),
+      linear-gradient(
+        108deg,
+        transparent 0 68%,
+        rgba(18, 19, 19, 0.06) 68.1% 68.3%,
+        transparent 68.4%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 4px,
+        rgba(18, 19, 19, 0.018) 5px 6px
+      );
+  }
+</style>

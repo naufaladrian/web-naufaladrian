@@ -1,35 +1,158 @@
-<header class="fixed top-0 inset-x-0 z-50 border-b border-border/40 bg-background/70 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6 md:py-4">
-    <a href="#top" class="flex items-center gap-3 group">
-        <span class="grid h-9 w-9 place-items-center rounded-full border border-gold/60 text-gold font-display text-lg group-hover:rotate-45 transition-transform duration-700">
-        N
+---
+import { sections } from "../lib/sections";
+
+const onHomePage = Astro.url.pathname === "/";
+const home = onHomePage ? "" : "/";
+const activeSection = onHomePage ? "hero" : "casefiles";
+---
+
+<header class="
+  site-header transition-[background,transform] duration-350 ease-[ease] [&.is-scrolled]:bg-ink/82
+  [&.is-scrolled]:backdrop-blur-[16px] [&.is-scrolled]:border-b-[#ffffff1a] fixed z-30 inset-x-0
+  top-0 grid grid-cols-[1fr_auto_1fr] items-center h-22 py-0 px-[clamp(22px,4vw,64px)] border-b
+  border-b-transparent tablet:grid-cols-[1fr_auto] tablet:h-18
+">
+  <a
+    class="group flex items-center gap-[13px] w-max"
+    href={`${home}#top`}
+    aria-label="Naufal Adrian home"
+  >
+    <span class="
+      transition-colors duration-250 ease-[ease] group-hover:text-red group-focus-visible:text-red
+      font-serif text-[21px] leading-[0.88] tracking-[-0.065em] text-white text-center inline-block
+      tablet:text-[17px]
+    ">
+      Naufal
+      <br />
+      <span class="italic">Adrian.</span>
+    </span>
+  </a>
+  <nav
+    class="flex gap-[clamp(18px,2.6vw,42px)] h-full items-center tablet:hidden"
+    aria-label="Primary navigation"
+  >
+    {sections.map(({ id, label, number }) => (
+      <a
+        class:list={[
+          "nav-link group transition-colors duration-200 ease-[ease] hover:text-white",
+          "focus-visible:text-white [&.is-active]:text-white flex gap-[7px] items-center h-full",
+          "relative text-white/68 font-mono text-[10px] uppercase tracking-[0.09em]",
+          { "is-active": id === activeSection },
+        ]}
+        href={`${home}#${id}`}
+        data-nav={id}
+      >
+        <span class="
+          text-[8px] text-white/30 transition-colors duration-200 ease-[ease] group-hover:text-red
+          group-focus-visible:text-red group-[.is-active]:text-red
+        ">
+          {number}
         </span>
-        <span class="font-display text-lg tracking-[0.25em] text-foreground/90">
-        NAUFAL&nbsp;ADRIAN
-        </span>
-    </a>
-    <nav class="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">
-        <a href="#prologue" class="hover:text-gold transition-colors">Prologue</a>
-        <a href="#casefiles" class="hover:text-gold transition-colors">Case Files</a>
-        <a href="#arts" class="hover:text-gold transition-colors">Arcane Arts</a>
-        <a href="#contact" class="hover:text-gold transition-colors">Correspondence</a>
-    </nav>
-    <a
-        href="#contact"
-        class="hidden md:inline-flex items-center gap-2 border border-gold/60 px-4 py-2 text-xs uppercase tracking-[0.3em] text-gold hover:bg-gold hover:text-primary-foreground transition-colors"
-    >
-        Send a Letter
-    </a>
-    <details class="mobile-nav relative md:hidden">
-        <summary aria-label="Open navigation" class="grid h-10 w-10 cursor-pointer place-items-center border border-gold/60 text-gold">
-            <span aria-hidden="true" class="font-mono text-lg leading-none">☰</span>
-        </summary>
-        <nav aria-label="Mobile navigation" class="absolute right-0 top-[calc(100%+0.75rem)] w-56 border border-gold/40 bg-background/95 p-2 shadow-2xl backdrop-blur-md">
-            <a href="#prologue">Prologue</a>
-            <a href="#casefiles">Case Files</a>
-            <a href="#arts">Arcane Arts</a>
-            <a href="#contact">Correspondence</a>
-        </nav>
-    </details>
-    </div>
+        {label}
+      </a>
+    ))}
+  </nav>
+  <a
+    class="
+      justify-self-end flex items-center gap-3.5 text-red font-mono text-[9px] uppercase
+      tracking-[0.12em] tablet:hidden
+    "
+    href={`${home}#contact`}
+  >
+    Contact me{" "}
+    <i class="text-[18px] not-italic leading-none" aria-hidden="true">
+      ↗
+    </i>
+  </a>
+  <button
+    class="
+      menu-toggle group hidden tablet:flex flex-col gap-1.5 justify-self-end size-10 border
+      border-white/35 bg-transparent items-center justify-center text-white
+    "
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+  >
+    <span class="sr-only">Toggle menu</span>
+    <span class="
+      w-4 h-px bg-white block transition-transform duration-250 ease-[ease]
+      group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45
+    "></span>
+    <span class="
+      w-4 h-px bg-white block transition-transform duration-250 ease-[ease]
+      group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45
+    "></span>
+  </button>
 </header>
+<nav
+  class="
+    invisible -translate-y-[120%] backdrop-blur-[18px] transition-transform duration-450
+    ease-portfolio [&.is-open]:visible [&.is-open]:translate-y-0 hidden fixed z-25 tablet:flex
+    flex-col gap-[21px] inset-x-0 top-18 pt-7 pb-[33px] px-5.5 bg-ink/96 border-b border-b-white/15
+  "
+  id="mobile-menu"
+  aria-label="Mobile navigation"
+>
+  {sections.map(({ id, label, number }) => (
+    <a
+      class="flex justify-between text-[31px] tracking-[-0.04em] uppercase"
+      href={`${home}#${id}`}
+    >
+      {label}{" "}
+      <small class="font-mono text-[10px] text-red tracking-[0.1em]">
+        {number}
+      </small>
+    </a>
+  ))}
+</nav>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const toggle = header?.querySelector<HTMLButtonElement>(".menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      menu.classList.toggle("is-open", open);
+    };
+
+    toggle.addEventListener("click", () =>
+      setOpen(toggle.getAttribute("aria-expanded") !== "true"),
+    );
+    menu
+      .querySelectorAll("a")
+      .forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  if (header) {
+    const updateHeader = () =>
+      header.classList.toggle("is-scrolled", window.scrollY > 30);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+  }
+</script>
+
+<style>
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto auto -1px 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-red);
+    transition: width 0.25s ease;
+  }
+  .nav-link:is(:hover, .is-active)::after {
+    width: 100%;
+  }
+</style>

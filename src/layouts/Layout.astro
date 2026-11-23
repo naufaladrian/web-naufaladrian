@@ -1,149 +1,109 @@
 ---
-import BaseLayout from "./BaseLayout.astro";
-import SplashScreen from "../components/splashscreen/SplashScreen.astro";
 import Navigation from "../components/Navigation.astro";
-import PageDots from "../components/PageDots.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
 
 interface Props {
   title: string;
   description: string;
+  image?: string;
 }
-const { title, description } = Astro.props;
+const { title, description, image } = Astro.props;
+
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? Astro.url,
+).toString();
+const imageUrl = image
+  ? new URL(image, Astro.site ?? Astro.url).toString()
+  : new URL("/favicon.png", Astro.site ?? Astro.url).toString();
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "M Naufal Adrian Pratama Putra",
+  alternateName: "Naufal Adrian",
+  jobTitle: "Software Engineer",
+  url: canonicalUrl,
+  email: "mailto:naufal.adrian904@gmail.com",
+  image: imageUrl,
+  sameAs: [
+    "https://github.com/naufaladrian",
+    "https://www.linkedin.com/in/m-naufal-adrian-pratama/",
+  ],
+  knowsAbout: [
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Next.js",
+    "SvelteKit",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "Tauri",
+    "Rust",
+  ],
+};
 ---
 
-<BaseLayout title={title} description={description}>
-  <SplashScreen />
-  <div class="bg-background text-foreground">
-    <Navigation />
-    <PageDots />
-    <main class="snap-container">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="author" content="M Naufal Adrian Pratama Putra" />
+    <meta
+      name="keywords"
+      content="Naufal Adrian, software engineer, TypeScript developer, React developer, Next.js, SvelteKit, portfolio"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#121313" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content="Naufal Adrian portfolio monogram" />
+    <meta property="og:site_name" content="Naufal Adrian" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <meta name="generator" content={Astro.generator} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a
+      class="
+        fixed left-4 -top-[60px] z-[1000] bg-red px-3.5 py-2.5 font-mono text-[11px] text-ink
+        focus:top-4
+      "
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+    <div class="relative overflow-hidden" id="top">
+      <Navigation />
       <slot />
-    </main>
-  </div>
-  <script>
-    const containerEl = document.querySelector<HTMLElement>(".snap-container");
-    const slides = Array.from(
-      document.querySelectorAll<HTMLElement>(".snap-slide"),
-    );
-    const footerEl = document.querySelector<HTMLElement>("footer");
-
-    if (containerEl && slides.length > 0) {
-      const container = containerEl;
-      let currentIndex = 0;
-      let isAnimating = false;
-      const COOLDOWN = 900;
-      const EPS = 2; // toleransi px
-
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-
-      function syncIndex() {
-        const top = container.scrollTop;
-        let closest = 0;
-        let minDist = Infinity;
-        slides.forEach((s, i) => {
-          const d = Math.abs(s.offsetTop - top);
-          if (d < minDist) {
-            minDist = d;
-            closest = i;
-          }
-        });
-        currentIndex = closest;
-      }
-
-      function goTo(index: number) {
-        index = Math.max(0, Math.min(slides.length - 1, index));
-        if (index === currentIndex) return;
-        isAnimating = true;
-        currentIndex = index;
-        slides[index].scrollIntoView({ behavior: "smooth", block: "start" });
-        setTimeout(() => (isAnimating = false), COOLDOWN);
-      }
-
-      function isInFooterZone() {
-        if (!footerEl) return false;
-        return container.scrollTop >= footerEl.offsetTop - 40;
-      }
-
-      // Cek apakah slide aktif masih punya konten yang belum kelihatan ke arah `direction`
-      // direction: 1 = scroll ke bawah, -1 = scroll ke atas
-      function slideNeedsNativeScroll(index: number, direction: number) {
-        const el = slides[index];
-        const slideTop = el.offsetTop;
-        const slideBottom = slideTop + el.offsetHeight;
-        const viewTop = container.scrollTop;
-        const viewBottom = viewTop + container.clientHeight;
-
-        if (direction > 0) {
-          return viewBottom < slideBottom - EPS; // masih ada bagian bawah slide yang belum terlihat
-        } else {
-          return viewTop > slideTop + EPS; // masih ada bagian atas slide yang belum terlihat
-        }
-      }
-
-      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-
-      if (!reduceMotion && isDesktop) {
-        document.body.classList.add("js-slide-nav");
-        syncIndex();
-
-        container.addEventListener(
-          "wheel",
-          (e: WheelEvent) => {
-            if (isAnimating) {
-              e.preventDefault();
-              return;
-            }
-
-            const direction = e.deltaY > 0 ? 1 : -1;
-            const atLastSlide = currentIndex === slides.length - 1;
-
-            // Sudah di slide terakhir & scroll ke bawah -> biarkan native scroll (baik untuk isi slide maupun ke Footer)
-            if (atLastSlide && direction > 0) return;
-
-            // Lagi di area Footer & scroll ke atas -> biarkan native scroll dulu
-            if (isInFooterZone() && direction < 0) return;
-
-            // ⭐ Kalau slide aktif masih punya konten belum terbaca ke arah ini -> jangan hijack
-            if (slideNeedsNativeScroll(currentIndex, direction)) return;
-
-            e.preventDefault();
-            goTo(currentIndex + direction);
-          },
-          { passive: false },
-        );
-
-        let touchStartY = 0;
-        container.addEventListener(
-          "touchstart",
-          (e: TouchEvent) => (touchStartY = e.touches[0].clientY),
-          { passive: true },
-        );
-        container.addEventListener(
-          "touchend",
-          (e: TouchEvent) => {
-            if (isAnimating) return;
-            const delta = touchStartY - e.changedTouches[0].clientY;
-            if (Math.abs(delta) < 40) return;
-
-            const direction = delta > 0 ? 1 : -1;
-            const atLastSlide = currentIndex === slides.length - 1;
-
-            if (atLastSlide && direction > 0) return;
-            if (isInFooterZone() && direction < 0) return;
-            if (slideNeedsNativeScroll(currentIndex, direction)) return;
-
-            goTo(currentIndex + direction);
-          },
-          { passive: true },
-        );
-
-        // Update currentIndex saat native scroll terjadi (mis. saat baca isi slide yang tinggi, atau di Footer)
-        container.addEventListener("scroll", () => {
-          if (!isAnimating && !isInFooterZone()) syncIndex();
-        });
-      }
-    }
-  </script>
-</BaseLayout>
+      <Footer />
+    </div>
+  </body>
+</html>
