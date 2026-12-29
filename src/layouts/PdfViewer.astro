@@ -1,0 +1,54 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  pdfPath: string;
+  pdfTitle: string;
+  backHref: string;
+  backLabel: string;
+}
+
+const { title, pdfPath, pdfTitle, backHref, backLabel } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-(image:--hero-background)">
+    <main class="mx-auto flex h-dvh max-w-[1200px] flex-col gap-4 px-6 py-5 phone:gap-2 phone:p-2">
+      <div class="flex items-center gap-4 after:h-px after:flex-1 after:bg-linear-to-r after:from-red/55 after:to-transparent">
+        <a
+          class="
+            group inline-flex min-h-11 items-center gap-3 border border-red/60 bg-red/10 px-4
+            font-mono text-[11px] uppercase tracking-[0.12em] text-white transition-colors
+            hover:bg-red hover:text-ink focus-visible:bg-red focus-visible:text-ink
+          "
+          href={backHref}
+          aria-label={backLabel}
+        >
+          <span class="text-[16px] text-red group-hover:text-ink group-focus-visible:text-ink" aria-hidden="true">←</span>
+          Back
+        </a>
+      </div>
+      <div class="
+        relative flex min-h-0 flex-1 border border-red/35 bg-ink-soft p-2 shadow-[0_12px_36px_#0006]
+        before:pointer-events-none before:absolute before:-top-px before:-left-px before:h-4
+        before:w-14 before:border-t-2 before:border-l-2 before:border-red
+        after:pointer-events-none after:absolute after:-right-px after:-bottom-px after:h-4
+        after:w-14 after:border-r-2 after:border-b-2 after:border-red phone:p-1
+      ">
+        <iframe
+          class="block min-w-0 flex-1 border-0 bg-paper"
+          src={`${encodeURI(pdfPath)}#toolbar=1&navpanes=0&scrollbar=0&view=FitH`}
+          title={pdfTitle}
+        ></iframe>
+      </div>
+    </main>
+  </body>
+</html>
